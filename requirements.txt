@@ -1,0 +1,19 @@
+# Paper environment: Python 3.12.13; PyTorch 2.6.0 with CUDA 12.4.
+# GPU driver and CUDA compatibility must be configured separately.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchaudio==2.6.0+cu124
+braindecode==1.5.0
+numpy==2.2.6
+scipy==1.17.1
+scikit-learn==1.7.2
+mne==1.12.1
+matplotlib==3.10.8
+pandas==2.3.3
+h5py==3.16.0
+PyYAML==6.0.3
+tqdm==4.67.3
+einops==0.8.2
+safetensors==0.7.0
+huggingface_hub==0.36.2
+webdataset==0.2.99
