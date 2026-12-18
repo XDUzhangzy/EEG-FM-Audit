@@ -1,0 +1,33 @@
+model:
+  embed_dim: 256
+  num_channels: 60
+  patch_size: 40
+  max_time_patches: 50
+  dropout_input: 0.0
+  mask_ratio: 0.95
+  mask_strategy: random
+  mask_span: 1
+  encoder: {depth: 6, heads: 4, mlp_ratio: 4.0, dropout: 0.05, checkpoint_activations: false}
+  decoder: {depth: 2, heads: 4, mlp_ratio: 4.0, dropout: 0.05, checkpoint_activations: false}
+data:
+  manifest_path: datasets/pretrain/manifests/manifest_all.npz
+  num_workers: 4
+train:
+  output_dir: outputs/pretrain_mae
+  run_name: mae_baseline
+  device: auto
+  precision: bf16
+  seed: 42
+  distributed: {enabled: true, backend: nccl}
+  batch_size: 256
+  num_epochs: 100
+  lr: 5.0e-4
+  min_lr: 2.0e-5
+  lr_warmup_ratio: 0.02
+  lr_decay_start_ratio: 0.8
+  betas: [0.9, 0.999]
+  eps: 1.0e-6
+  weight_decay: 0.01
+  grad_clip: 3.0
+  log_every: 100
+  resume_path: null

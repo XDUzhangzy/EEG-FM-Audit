@@ -1,0 +1,60 @@
+{
+  "datasets": [
+    {
+      "name": "RSVP_MyData",
+      "root": "/media/zhangzy/Data-4T/Zhangzy/PretrainingDataset/RSVP_MyData_webdataset",
+      "enabled": true,
+      "shard_glob": "*.tar",
+      "ignore_dir_names": ["_done", "__pycache__", "tmp", "cache"],
+      "ignore_file_suffixes": [".txt", ".sh", ".done", ".log"]
+    },
+    {
+      "name": "SEED",
+      "root": "/media/zhangzy/Data-4T/Zhangzy/PretrainingDataset/SEED_webdataset",
+      "enabled": true,
+      "shard_glob": "*.tar",
+      "ignore_dir_names": ["_done", "__pycache__", "tmp", "cache"],
+      "ignore_file_suffixes": [".txt", ".sh", ".done", ".log"]
+    },
+    {
+      "name": "SEED_VII",
+      "root": "/media/zhangzy/Data-4T/Zhangzy/PretrainingDataset/SEED_VII_webdataset",
+      "enabled": true,
+      "shard_glob": "*.tar",
+      "ignore_dir_names": ["_done", "__pycache__", "tmp", "cache"],
+      "ignore_file_suffixes": [".txt", ".sh", ".done", ".log"]
+    },
+    {
+      "name": "Stieger21_webdataset",
+      "root": "/media/zhangzy/Data-4T/Zhangzy/PretrainingDataset/Stieger21_webdataset",
+      "enabled": true,
+      "shard_glob": "*.tar",
+      "ignore_dir_names": ["_done", "__pycache__", "tmp", "cache"],
+      "ignore_file_suffixes": [".txt", ".sh", ".done", ".log"]
+    },
+    {
+      "name": "HBN_webdataset",
+      "root": "/media/zhangzy/Data-4T/Zhangzy/PretrainingDataset/HBN_webdataset",
+      "enabled": true,
+      "shard_glob": "*.tar",
+      "ignore_dir_names": ["_done", "__pycache__", "tmp", "cache"],
+      "ignore_file_suffixes": [".txt", ".sh", ".done", ".log"]
+    },
+    {
+      "name": "M3CV_webdataset",
+      "root": "/media/zhangzy/Data-4T/Zhangzy/PretrainingDataset/M3CV_webdataset",
+      "enabled": true,
+      "shard_glob": "*.tar",
+      "ignore_dir_names": ["_done", "__pycache__", "tmp", "cache"],
+      "ignore_file_suffixes": [".txt", ".sh", ".done", ".log"]
+    },
+    {
+      "name": "TSU_SSVEP_webdataset",
+      "root": "/media/zhangzy/Data-4T/Zhangzy/PretrainingDataset/TSU_SSVEP_webdataset",
+      "enabled": true,
+      "shard_glob": "*.tar",
+      "ignore_dir_names": ["_done", "__pycache__", "tmp", "cache"],
+      "ignore_file_suffixes": [".txt", ".sh", ".done", ".log"]
+    }
+  ]
+}
