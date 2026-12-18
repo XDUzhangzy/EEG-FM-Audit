@@ -6,7 +6,7 @@ For an overview of the six experiments, see the [repository README](../README.md
 
 The current downstream benchmarks are BCI-IV-2a, BigP3BCI-StudyF (code name `NEMAR_BigP3BCI`), Giga-SSVEP (`Giga_SSVEP`), SEED-V, and Tsinghua-RSVP. Their population protocols use separate recording sessions or days for training and testing; see [`datasets/Data-Description.md`](../datasets/Data-Description.md) for the exact splits. Kim2025 and PhysioNet-P3 are retained as legacy initial experiments and are excluded from default batch runs.
 
-The four analyses are **linear probing, variance decomposition, t-SNE, and representational similarity analysis (RSA)**. Read [`ReadMe/evaluation.md`](evaluation.md) for the implemented protocol, source splits, settings, and limitations. Representations are extracted with the frozen encoder and a model-specific readout. The LP task and subject classifiers are fitted separately; the geometric analyses are descriptive.
+The four analyses are **linear probing, variance decomposition, t-SNE, and representational similarity analysis (RSA)**. Read [`docs/evaluation.md`](evaluation.md) for the implemented protocol, source splits, settings, and limitations. Representations are extracted with the frozen encoder and a model-specific readout. The LP task and subject classifiers are fitted separately; the geometric analyses are descriptive.
 
 The controlled MAE and MoCo pretraining corpus combines HBN, M3CV, Stieger21, SEED, SEED-VII, TSU-Benchmark, and XDU-RSVP. Preprocessing, paths, manifests, and data access are described under `datasets/` and the corresponding experiment directories. Data and pretrained weights must be available at the paths expected by the code.
 

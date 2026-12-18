@@ -17,8 +17,8 @@ This repository contains the experiments for **Subject Identity as a Shortcut: R
 
 The repository contains dataset preprocessing and the code for all six experiments. The 0.90 random-masking MAE checkpoint is provided for evaluation.
 
-- [Detailed experiment descriptions](ReadMe/ReadMe.md)
-- [Evaluation protocol](ReadMe/evaluation.md)
+- [Detailed experiment descriptions](docs/ReadMe.md)
+- [Evaluation protocol](docs/evaluation.md)
 - [Datasets and population decoding](datasets/Data-Description.md)
 
 Project code is released under the [MIT License](LICENSE); third-party code, models, weights, and datasets remain subject to their own terms.

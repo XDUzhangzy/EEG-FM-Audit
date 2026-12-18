@@ -57,7 +57,7 @@ Subject IDs are mapped in natural numeric order, consistent with manifests.
 
 ## Representation Analysis
 
-The protocol is documented in `../ReadMe/evaluation.md`. `evaluate_representations.py` extracts all population train+val+test
+The protocol is documented in `../docs/evaluation.md`. `evaluate_representations.py` extracts all population train+val+test
 representations once per model/dataset and initialization using `BackboneAdapter.forward`.
 There is no downstream classifier training or t-SNE reduction before statistics.
 
