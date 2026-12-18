@@ -1,6 +1,6 @@
 # EEG Foundation Models: Subject Identity and Task Representations
 
-This repository contains the experiments for *Subject Identity as a Shortcut: Rethinking Self-Supervised Pretraining for EEG Foundation Models*. It audits frozen EEG representations, investigates masking and contrastive pretraining, and evaluates cross-session subject identification. The experiments compare task-label and subject-identity information; they do not by themselves establish the causal mechanisms behind either.
+This repository contains the experiments for **Subject Identity as a Shortcut: Rethinking Self-Supervised Pretraining for EEG Foundation Models**. It audits frozen EEG representations, investigates masking and contrastive pretraining, and evaluates cross-session subject identification. The experiments compare task-label and subject-identity information; they do not by themselves establish the causal mechanisms behind either.
 
 ## Experiments
 
@@ -20,7 +20,5 @@ The repository contains dataset preprocessing and the code for all six experimen
 - [Detailed experiment descriptions](ReadMe/ReadMe.md)
 - [Evaluation protocol](ReadMe/evaluation.md)
 - [Datasets and population decoding](datasets/Data-Description.md)
-
-The paper reports Python 3.12.13 and PyTorch 2.6.0 with CUDA 12.4 on four NVIDIA A800 GPUs (80 GB). Install the Python dependencies with `pip install -r requirements.txt`.
 
 Project code is released under the [MIT License](LICENSE); third-party code, models, weights, and datasets remain subject to their own terms.
