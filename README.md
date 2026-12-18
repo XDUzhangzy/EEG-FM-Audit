@@ -1,6 +1,6 @@
 # EEG Foundation Models: Subject Identity and Task Representations
 
-This repository contains the experiments for **Subject Identity as a Shortcut: Rethinking Self-Supervised Pretraining for EEG Foundation Models**. It audits frozen EEG representations, investigates masking and contrastive pretraining, and evaluates cross-session subject identification. The experiments compare task-label and subject-identity information; they do not by themselves establish the causal mechanisms behind either.
+This repository contains the experiments for **Subject Identity as a Shortcut: Rethinking Self-Supervised Pretraining for EEG Foundation Models**. It audits frozen EEG representations, investigates masking and contrastive pretraining, and evaluates cross-session subject identification.
 
 ## Experiments
 
