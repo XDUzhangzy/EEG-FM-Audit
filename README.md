@@ -2,7 +2,7 @@
 
 Code for *Subject Identity as a Shortcut: Rethinking Self-Supervised Pretraining for EEG Foundation Models*.
 
-The code and associated materials are being released in stages; some experiment paths referenced in the documentation may not yet be available.
+The repository contains dataset preprocessing and the code for all six experiments. The 0.90 random-masking MAE checkpoint is provided for evaluation.
 
 - [Experiment overview](ReadMe/ReadMe.md)
 - [Evaluation protocol](ReadMe/evaluation.md)
