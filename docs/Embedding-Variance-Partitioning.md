@@ -21,9 +21,9 @@ The implemented analysis requires a complete crossing of $S$ subjects and $T$ ta
 
 The encoder produces one fixed-length vector per trial. By default each vector is L2-normalized:
 
-$
+```math
 z_{str}\leftarrow \frac{z_{str}}{\max(\lVert z_{str}\rVert_2,10^{-12})}.
-$
+```
 
 The analysis uses these vectors directly, without t-SNE. The options `--variance-l2-normalize` and `--no-variance-l2-normalize` control this preprocessing independently of the t-SNE normalization options. The CSV records the setting as `l2_normalized`. L2 normalization removes per-vector magnitude; it does not establish that representations from different models have identical geometry.
 
@@ -31,23 +31,23 @@ The analysis uses these vectors directly, without t-SNE. The options `--variance
 
 For subject $s$, task $t$, and trial $r$, let $n_{st}$ be the number of trials in that cell. Each trial receives weight
 
-$
+```math
 w_{str}=\frac{1}{n_{st}},\qquad \sum_{r=1}^{n_{st}}w_{str}=1.
-$
+```
 
 Thus, every cell contributes total weight one, regardless of its trial count. The cell mean uses every trial in that cell:
 
-$
+```math
 \bar z_{st\cdot}=\frac{1}{n_{st}}\sum_{r=1}^{n_{st}}z_{str}.
-$
+```
 
 The grand, subject, and task means give equal weight to cell means:
 
-$
+```math
 \bar z_{\cdot\cdot\cdot}=\frac{1}{ST}\sum_{s,t}\bar z_{st\cdot},\quad
 \bar z_{s\cdot\cdot}=\frac{1}{T}\sum_t\bar z_{st\cdot},\quad
 \bar z_{\cdot t\cdot}=\frac{1}{S}\sum_s\bar z_{st\cdot}.
-$
+```
 
 All means are $D$-dimensional vectors. For example, individual weights in a cell with 1,000 trials are 0.001; in a cell with 10 trials they are 0.1. Both cells have total weight one.
 
@@ -55,45 +55,45 @@ All means are $D$-dimensional vectors. For example, individual weights in a cell
 
 With $\lVert v\rVert_2^2=\sum_{j=1}^{D}v_j^2$, the weighted total sum of squares is
 
-$
+```math
 SS_{\mathrm{total}}=\sum_{s,t}\frac{1}{n_{st}}\sum_r
 \lVert z_{str}-\bar z_{\cdot\cdot\cdot}\rVert_2^2.
-$
+```
 
 The subject and task components are
 
-$
+```math
 SS_{\mathrm{subject}}=T\sum_s
 \lVert\bar z_{s\cdot\cdot}-\bar z_{\cdot\cdot\cdot}\rVert_2^2,
-$
+```
 
-$
+```math
 SS_{\mathrm{task}}=S\sum_t
 \lVert\bar z_{\cdot t\cdot}-\bar z_{\cdot\cdot\cdot}\rVert_2^2.
-$
+```
 
 Define the subject–task interaction for each cell as
 
-$
+```math
 \delta_{st}=\bar z_{st\cdot}-\bar z_{s\cdot\cdot}
 -\bar z_{\cdot t\cdot}+\bar z_{\cdot\cdot\cdot}.
-$
+```
 
 The interaction and within-cell residual components are
 
-$
+```math
 SS_{\mathrm{interaction}}=\sum_{s,t}\lVert\delta_{st}\rVert_2^2,
 \qquad
 SS_{\mathrm{residual}}=\sum_{s,t}\frac{1}{n_{st}}\sum_r
 \lVert z_{str}-\bar z_{st\cdot}\rVert_2^2.
-$
+```
 
 For this complete-crossing, cell-equal design, the four components sum to the total up to numerical precision:
 
-$
+```math
 SS_{\mathrm{total}}=SS_{\mathrm{subject}}+SS_{\mathrm{task}}
 +SS_{\mathrm{interaction}}+SS_{\mathrm{residual}}.
-$
+```
 
 The subject component describes differences between subject means after averaging over tasks; the task component describes differences between task means after averaging over subjects. The interaction describes deviations from those additive effects, and the residual describes variation among trials in the same cell. A small task proportion does not imply that task information cannot be decoded by another readout or a nonlinear classifier.
 
@@ -101,28 +101,28 @@ The subject component describes differences between subject means after averagin
 
 For each component $k$, the reported proportion and variance are
 
-$
+```math
 P_k=\frac{SS_k}{SS_{\mathrm{total}}},\qquad
 V_k=\frac{SS_k}{ST}.
-$
+```
 
 The four proportions sum to one, and the four component variances sum to $V_{\mathrm{total}}$. The CSV field `pct` stores a fraction from 0 to 1, not a percentage from 0 to 100; the total row has `pct=1`.
 
 The implementation reports the subject–task variance ratio and a degrees-of-freedom-normalized diagnostic:
 
-$
+```math
 \mathrm{STVR}=\frac{SS_{\mathrm{subject}}}{SS_{\mathrm{task}}+10^{-8}},
 \quad
 \mathrm{STVR}_{\mathrm{df}}=\frac{MS_{\mathrm{subject}}}{MS_{\mathrm{task}}+10^{-8}},
-$
+```
 
 where
 
-$
+```math
 MS_{\mathrm{subject}}=\frac{SS_{\mathrm{subject}}}{\max(S-1,1)},\quad
 MS_{\mathrm{task}}=\frac{SS_{\mathrm{task}}}{\max(T-1,1)},\quad
 MS_{\mathrm{interaction}}=\frac{SS_{\mathrm{interaction}}}{\max((S-1)(T-1),1)}.
-$
+```
 
 STVR compares subject and task components; `stvr_df` is an additional diagnostic that accounts for their different numbers of levels. These are descriptive measures, not significance tests.
 
