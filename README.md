@@ -2,6 +2,8 @@
 
 This repository contains the experiments for **Subject Identity as a Shortcut: Rethinking Self-Supervised Pretraining for EEG Foundation Models**. It audits frozen EEG representations, investigates masking and contrastive pretraining, and evaluates cross-session subject identification.
 
+**Paper:** [arXiv:2612.32939](https://arxiv.org/abs/2612.32939)
+
 ## Experiments
 
 | Directory | Experiment | Purpose |
